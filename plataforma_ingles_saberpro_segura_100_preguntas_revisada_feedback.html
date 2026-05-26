@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Secure English Competency Test | Saber Pro Style</title>
+  <style>
+    :root {
+      --magenta:#e4007f;
+      --magenta-dark:#a6005c;
+      --green:#00b894;
+      --ink:#20232a;
+      --muted:#667085;
+      --paper:#ffffff;
+      --soft:#f6f7fb;
+      --warning:#ffb020;
+      --danger:#d92d20;
+      --ok:#027a48;
+      --line:#e4e7ec;
+      --shadow:0 18px 45px rgba(16,24,40,.12);
+      --radius:22px;
+    }
+    * { box-sizing:border-box; -webkit-user-select:none; user-select:none; }
+    html, body { margin:0; padding:0; min-height:100%; background:linear-gradient(135deg,#fdf2f8 0%,#f8fafc 45%,#ecfeff 100%); color:var(--ink); font-family:Inter,Segoe UI,Roboto,Arial,sans-serif; }
+    button, input { font-family:inherit; }
+    .app { min-height:100vh; display:flex; flex-direction:column; }
+    header {
+      background:linear-gradient(135deg,var(--magenta) 0%,#fb5bb1 50%,#0ecbb1 100%);
+      color:white; padding:24px 22px 34px; position:relative; overflow:hidden;
+    }
+    header::after {
+      content:""; position:absolute; right:-80px; top:-80px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.16);
+    }
+    .header-inner { max-width:1060px; margin:0 auto; position:relative; z-index:1; }
+    .eyebrow { font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:12px; opacity:.9; }
+    h1 { margin:7px 0 8px; font-size:clamp(28px,5vw,46px); line-height:1.03; }
+    .subtitle { margin:0; max-width:820px; font-size:clamp(14px,2.5vw,18px); opacity:.96; line-height:1.45; }
+    main { flex:1; width:100%; max-width:1060px; margin:-22px auto 40px; padding:0 16px; position:relative; z-index:2; }
+    .card {
+      background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.7);
+      border-radius:var(--radius); box-shadow:var(--shadow); padding:22px;
+    }
+    .start-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:stretch; }
+    @media(max-width:800px){ .start-grid{grid-template-columns:1fr;} }
+    .info-list { display:grid; gap:10px; margin:18px 0; }
+    .info-item { display:flex; gap:10px; align-items:flex-start; padding:12px; background:var(--soft); border-radius:16px; border:1px solid var(--line); }
+    .badge { min-width:28px; height:28px; border-radius:50%; display:grid; place-items:center; color:white; background:var(--magenta); font-weight:800; }
+    .muted { color:var(--muted); }
+    .input-label { display:block; font-weight:800; margin:10px 0 8px; }
+    .input { width:100%; padding:14px 15px; border:1px solid var(--line); border-radius:14px; font-size:16px; background:#fff; user-select:text; -webkit-user-select:text; }
+    .btn {
+      border:0; border-radius:16px; padding:14px 18px; font-weight:900; cursor:pointer; transition:.15s transform,.15s opacity,.15s box-shadow;
+      display:inline-flex; justify-content:center; align-items:center; gap:8px; font-size:15px;
+    }
+    .btn:hover { transform:translateY(-1px); }
+    .btn:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+    .btn-primary { color:#fff; background:linear-gradient(135deg,var(--magenta),var(--magenta-dark)); box-shadow:0 10px 25px rgba(228,0,127,.25); }
+    .btn-secondary { color:var(--ink); background:#eef2f7; }
+    .btn-danger { color:#fff; background:var(--danger); }
+    .btn-ok { color:#fff; background:var(--green); }
+    .topbar { display:flex; gap:12px; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; }
+    .pill { border:1px solid var(--line); background:#fff; padding:9px 12px; border-radius:999px; font-weight:800; font-size:13px; }
+    .timer { color:var(--magenta-dark); }
+    .progress-wrap { width:100%; background:#eaecf0; height:12px; border-radius:999px; overflow:hidden; margin:12px 0 18px; }
+    .progress-bar { height:100%; background:linear-gradient(90deg,var(--magenta),var(--green)); width:0%; transition:width .2s; }
+    .question-layout { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr); gap:18px; }
+    @media(max-width:850px){ .question-layout{grid-template-columns:1fr;} }
+    .section-label { color:var(--magenta-dark); font-weight:900; text-transform:uppercase; letter-spacing:.06em; font-size:12px; margin-bottom:8px; }
+    .qtitle { font-size:clamp(20px,4vw,30px); line-height:1.15; margin:0 0 10px; }
+    .instructions { margin:0 0 14px; color:var(--muted); font-weight:650; line-height:1.45; }
+    .context { padding:18px; background:#fff; border:2px solid #111827; border-radius:18px; margin:14px 0; line-height:1.65; font-size:16px; }
+    .blank { display:inline-block; padding:2px 9px; border-radius:10px; background:#fff1f7; border:1px solid #f9a8d4; color:var(--magenta-dark); font-weight:900; }
+    .prompt { font-size:20px; font-weight:800; line-height:1.35; margin:16px 0; }
+    .choices { display:grid; gap:10px; }
+    .choice {
+      width:100%; text-align:left; background:#fff; border:2px solid var(--line); border-radius:16px; padding:14px; cursor:pointer;
+      display:grid; grid-template-columns:42px 1fr; gap:8px; align-items:center; font-size:16px; line-height:1.35;
+    }
+    .choice:hover { border-color:#f472b6; background:#fff7fb; }
+    .choice.selected { border-color:var(--magenta); background:#fff1f7; }
+    .choice.correct { border-color:#12b76a; background:#ecfdf3; box-shadow:0 0 0 3px rgba(18,183,106,.14); }
+    .choice.incorrect { border-color:#f04438; background:#fef3f2; box-shadow:0 0 0 3px rgba(240,68,56,.12); }
+    .choice.correct .letter { border-color:#12b76a; color:#027a48; background:#d1fadf; }
+    .choice.incorrect .letter { border-color:#f04438; color:#b42318; background:#fee4e2; }
+    .choice.disabled { cursor:not-allowed; opacity:.96; }
+    .feedback-box { margin-top:12px; padding:12px 14px; border-radius:16px; font-weight:900; display:flex; align-items:center; gap:8px; }
+    .feedback-box.ok { color:#027a48; background:#ecfdf3; border:1px solid #abefc6; }
+    .feedback-box.bad { color:#b42318; background:#fef3f2; border:1px solid #fecdca; }
+    .letter { width:32px; height:32px; border:2px solid #111827; border-radius:50%; display:grid; place-items:center; font-weight:900; background:#fff; }
+    .side-card { background:#111827; color:#fff; border-radius:20px; padding:18px; align-self:start; }
+    .side-card h3 { margin:0 0 10px; color:#fff; }
+    .side-card p { color:#d0d5dd; line-height:1.45; }
+    .mini-options { display:grid; gap:8px; margin-top:10px; }
+    .mini-options div { display:grid; grid-template-columns:30px 1fr; gap:6px; align-items:start; padding:8px; background:rgba(255,255,255,.08); border-radius:12px; }
+    .nav-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; flex-wrap:wrap; }
+    .security-strip { margin-top:12px; padding:12px; background:#fff7ed; border:1px solid #fed7aa; border-radius:16px; color:#9a3412; font-weight:750; }
+    .hidden { display:none!important; }
+    .overlay { position:fixed; inset:0; background:rgba(7,10,18,.86); z-index:9999; display:none; align-items:center; justify-content:center; padding:18px; }
+    .overlay.show { display:flex; }
+    .lockbox { width:min(520px,100%); background:#fff; border-radius:24px; padding:26px; box-shadow:0 30px 80px rgba(0,0,0,.4); }
+    .lock-icon { width:58px; height:58px; border-radius:18px; background:#fee4e2; display:grid; place-items:center; font-size:30px; margin-bottom:12px; }
+    .results-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:18px 0; }
+    @media(max-width:800px){ .results-grid{grid-template-columns:1fr 1fr;} }
+    .result-tile { background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px; }
+    .result-tile strong { display:block; font-size:28px; color:var(--magenta-dark); margin-top:5px; }
+    .report { white-space:pre-wrap; user-select:text; -webkit-user-select:text; background:#101828; color:#fff; padding:16px; border-radius:18px; max-height:320px; overflow:auto; line-height:1.5; }
+    .footer-note { text-align:center; color:var(--muted); font-size:12px; margin:18px auto 0; }
+    @media print { body { display:none; } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="header-inner">
+      <div class="eyebrow">Secure English Competency Test</div>
+      <h1>Prueba de Inglés tipo Saber Pro</h1>
+      <p class="subtitle">Banco original revisado de 100 preguntas. La plataforma evalúa 30 preguntas al azar mediante bloques continuos, para conservar coherencia entre instrucciones, textos y preguntas.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="startScreen" class="card">
+      <div class="start-grid">
+        <div>
+          <div class="section-label">Configuración del examen</div>
+          <h2 style="margin-top:0;font-size:30px;">English Grammar and Reading Test</h2>
+          <p class="muted">El examen selecciona bloques completos de cinco preguntas. Esto evita que una lectura, conversación o texto se corte a la mitad.</p>
+          <div class="info-list">
+            <div class="info-item"><span class="badge">1</span><div><strong>100 preguntas base</strong><br><span class="muted">Present perfect, past simple, past continuous, should, must, have to y conditionals, con opciones revisadas por coherencia.</span></div></div>
+            <div class="info-item"><span class="badge">2</span><div><strong>30 preguntas evaluadas</strong><br><span class="muted">Selección aleatoria por bloques lineales, no por preguntas sueltas.</span></div></div>
+            <div class="info-item"><span class="badge">3</span><div><strong>Nota final de 0,0 a 5,0</strong><br><span class="muted">Cálculo proporcional según respuestas correctas.</span></div></div>
+            <div class="info-item"><span class="badge">4</span><div><strong>Seguridad activa</strong><br><span class="muted">Bloqueo por cambio de pestaña, pérdida de foco, impresión, captura o atajos restringidos.</span></div></div>
+          </div>
+        </div>
+        <div class="card" style="box-shadow:none;border:1px solid var(--line);">
+          <label class="input-label" for="studentName">Nombre del estudiante</label>
+          <input id="studentName" class="input" placeholder="Escriba su nombre completo" autocomplete="off" />
+          <label class="input-label" for="studentGroup">Grupo o curso</label>
+          <input id="studentGroup" class="input" placeholder="Ejemplo: A1+ / Curso 1 / Grupo B" autocomplete="off" />
+          <div class="security-strip">Importante: si el estudiante cambia de pestaña o pierde el foco de la ventana, la pregunta actual se marcará como incorrecta y se solicitará código de desbloqueo.</div>
+          <button id="startBtn" class="btn btn-primary" style="width:100%; margin-top:16px;">Iniciar prueba</button>
+        </div>
+      </div>
+      <p class="footer-note">Plataforma académica original inspirada en la estructura de evaluación por competencias. No reproduce preguntas oficiales.</p>
+    </section>
+
+    <section id="examScreen" class="card hidden">
+      <div class="topbar">
+        <div class="pill" id="studentPill">Estudiante</div>
+        <div class="pill">Pregunta <span id="qCounter">1</span> de 30</div>
+        <div class="pill timer">Tiempo: <span id="timer">45:00</span></div>
+        <div class="pill">Seguridad: <span id="securityCount">0</span></div>
+      </div>
+      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+      <div class="question-layout">
+        <div>
+          <div class="section-label" id="partLabel">Parte</div>
+          <h2 class="qtitle" id="blockTitle">Title</h2>
+          <p class="instructions" id="instructions"></p>
+          <div id="contextBox" class="context hidden"></div>
+          <div class="prompt" id="prompt"></div>
+          <div id="choices" class="choices"></div>
+          <div id="feedbackBox" class="feedback-box hidden" aria-live="polite"></div>
+          <div class="nav-actions">
+            <button id="nextBtn" class="btn btn-primary" disabled>Siguiente</button>
+          </div>
+        </div>
+        <aside class="side-card">
+          <h3>Panel de control</h3>
+          <p id="sideText">Seleccione una respuesta. Después de responder, la opción no se puede cambiar.</p>
+          <div id="matchingPanel" class="mini-options hidden"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="card hidden">
+      <div class="section-label">Resultado final</div>
+      <h2 style="font-size:34px;margin:0 0 8px;">Reporte de desempeño</h2>
+      <p class="muted">La nota se calcula sobre las 30 preguntas evaluadas.</p>
+      <div class="results-grid">
+        <div class="result-tile">Nota<strong id="gradeOut">0,0</strong></div>
+        <div class="result-tile">Correctas<strong id="correctOut">0/30</strong></div>
+        <div class="result-tile">Porcentaje<strong id="percentOut">0%</strong></div>
+        <div class="result-tile">Bloqueos<strong id="locksOut">0</strong></div>
+      </div>
+      <div class="nav-actions" style="justify-content:flex-start;">
+        <button id="copyReportBtn" class="btn btn-secondary">Copiar reporte</button>
+        <button id="restartBtn" class="btn btn-primary">Reiniciar con nuevas preguntas</button>
+      </div>
+      <h3>Resumen</h3>
+      <div id="reportBox" class="report"></div>
+    </section>
+  </main>
+</div>
+
+<div id="lockOverlay" class="overlay">
+  <div class="lockbox">
+    <div class="lock-icon">🔒</div>
+    <h2 style="margin:0 0 8px;">Prueba bloqueada por seguridad</h2>
+    <p class="muted" id="lockReason">Se detectó una acción no permitida. La pregunta actual fue marcada como incorrecta.</p>
+    <label class="input-label" for="unlockCode">Código de desbloqueo</label>
+    <input id="unlockCode" class="input" type="password" placeholder="Ingrese el código" autocomplete="off" />
+    <div class="nav-actions">
+      <button id="unlockBtn" class="btn btn-danger">Desbloquear</button>
+    </div>
+    <p class="muted" style="font-size:13px;">El código no se muestra en pantalla. Solo el mediador debe conocerlo.</p>
+  </div>
+</div>
+
+<script>
+const QUESTION_BANK = [
+  {
+    "id": "A1",
+    "part": "A",
+    "title": "Life Experiences",
+    "type": "matching",
+    "instructions": "Read the descriptions. Choose the life experience that matches each description.",
+    "choices": [
+      "interviewed someone",
+      "baked a cake",
+      "ridden a bicycle",
+      "visited a different city",
+      "met a famous person",
+      "seen hot air balloons",
+      "paddled in a kayak",
+      "recorded a video"
+    ],
+    "context": null,
+    "items": [
+      {
+        "prompt": "You have done this when you asked a person planned questions and listened to their answers.",
+        "answer": "interviewed someone"
+      },
+      {
+        "prompt": "You have done this when you mixed ingredients like flour, eggs and sugar, and cooked them in an oven.",
+        "answer": "baked a cake"
+      },
+      {
+        "prompt": "You have done this when you traveled to another place and spent time walking around its streets or parks.",
+        "answer": "visited a different city"
+      },
+      {
+        "prompt": "You have done this when you moved a small boat on water using a paddle.",
+        "answer": "paddled in a kayak"
+      },
+      {
+        "prompt": "You have done this when you watched large colorful balloons flying in the sky.",
+        "answer": "seen hot air balloons"
+      }
+    ],
+    "order": 1
+  },
+  {
+    "id": "A2",
+    "part": "A",
+    "title": "Advice, Rules and Obligation",
+    "type": "matching",
+    "instructions": "Read the descriptions. Choose the grammar expression that matches each description.",
+    "choices": [
+      "should",
+      "shouldn't",
+      "must",
+      "mustn't",
+      "have to",
+      "don't have to",
+      "will",
+      "would"
+    ],
+    "context": null,
+    "items": [
+      {
+        "prompt": "Use this to say that something is a good idea or a recommendation.",
+        "answer": "should"
+      },
+      {
+        "prompt": "Use this to say that something is a bad idea or is not recommended.",
+        "answer": "shouldn't"
+      },
+      {
+        "prompt": "Use this to say that something is prohibited or not allowed.",
+        "answer": "mustn't"
+      },
+      {
+        "prompt": "Use this when a school rule, work rule or outside situation creates the obligation.",
+        "answer": "have to"
+      },
+      {
+        "prompt": "Use this when an action is optional and not necessary.",
+        "answer": "don't have to"
+      }
+    ],
+    "order": 2
+  },
+  {
+    "id": "A3",
+    "part": "A",
+    "title": "Past Narratives",
+    "type": "matching",
+    "instructions": "Read the descriptions. Choose the word or grammar form that best matches each description.",
+    "choices": [
+      "while",
+      "when",
+      "past continuous",
+      "past simple",
+      "yesterday",
+      "ago",
+      "suddenly",
+      "already"
+    ],
+    "context": null,
+    "items": [
+      {
+        "prompt": "Use this word to connect two actions that were happening at the same time in the past.",
+        "answer": "while"
+      },
+      {
+        "prompt": "Use this word to introduce a short action that interrupted an action in progress.",
+        "answer": "when"
+      },
+      {
+        "prompt": "Use this form to describe an action that was in progress at a specific moment in the past.",
+        "answer": "past continuous"
+      },
+      {
+        "prompt": "Use this tense to describe a finished action at a specific time in the past.",
+        "answer": "past simple"
+      },
+      {
+        "prompt": "Use this word in a story when an unexpected action happens quickly.",
+        "answer": "suddenly"
+      }
+    ],
+    "order": 3
+  },
+  {
+    "id": "A4",
+    "part": "A",
+    "title": "Conditionals",
+    "type": "matching",
+    "instructions": "Read the descriptions. Choose the conditional idea or word that matches each description.",
+    "choices": [
+      "zero conditional",
+      "first conditional",
+      "second conditional",
+      "condition",
+      "result",
+      "if",
+      "would",
+      "will"
+    ],
+    "context": null,
+    "items": [
+      {
+        "prompt": "Use this structure for facts, routines and general truths.",
+        "answer": "zero conditional"
+      },
+      {
+        "prompt": "Use this structure for a real and possible future situation.",
+        "answer": "first conditional"
+      },
+      {
+        "prompt": "Use this structure for an imaginary or unlikely situation in the present or future.",
+        "answer": "second conditional"
+      },
+      {
+        "prompt": "In the sentence 'If I study, I will pass,' this part says what must happen first.",
+        "answer": "condition"
+      },
+      {
+        "prompt": "In the second conditional, this word usually introduces the imagined result.",
+        "answer": "would"
+      }
+    ],
+    "order": 4
+  },
+  {
+    "id": "B1",
+    "part": "B",
+    "title": "Complete the Conversation: Experiences and Time",
+    "type": "conversation",
+    "instructions": "Complete each short conversation with the best answer.",
+    "choices": null,
+    "context": null,
+    "items": [
+      {
+        "prompt": "Have you ever eaten sushi?",
+        "choices": [
+          "Yes, I have. I tried it last year.",
+          "Yes, I did. I have it tomorrow.",
+          "No, I haven't ate it before."
+        ],
+        "answer": "Yes, I have. I tried it last year."
+      },
+      {
+        "prompt": "When did you visit Bogotá?",
+        "choices": [
+          "I visited Bogotá in 2023.",
+          "I have visited Bogotá in 2023.",
+          "I visit Bogotá since 2023."
+        ],
+        "answer": "I visited Bogotá in 2023."
+      },
+      {
+        "prompt": "Has your brother finished his project?",
+        "choices": [
+          "Not yet. He hasn't finished it.",
+          "No, he didn't finished it.",
+          "Yes, he finishes it yesterday."
+        ],
+        "answer": "Not yet. He hasn't finished it."
+      },
+      {
+        "prompt": "How long have you studied English?",
+        "choices": [
+          "I have studied it for two years.",
+          "I studied it yesterday at night.",
+          "I study it last year."
+        ],
+        "answer": "I have studied it for two years."
+      },
+      {
+        "prompt": "Did you watch the grammar video yesterday?",
+        "choices": [
+          "Yes, I watched it after class.",
+          "Yes, I have watched it yesterday.",
+          "Yes, I watch it tomorrow."
+        ],
+        "answer": "Yes, I watched it after class."
+      }
+    ],
+    "order": 5
+  },
+  {
+    "id": "B2",
+    "part": "B",
+    "title": "Complete the Conversation: Giving Advice",
+    "type": "conversation",
+    "instructions": "Complete each short conversation with the best advice.",
+    "choices": null,
+    "context": null,
+    "items": [
+      {
+        "prompt": "I can't sleep well at night.",
+        "choices": [
+          "You should turn off your phone before bed.",
+          "You mustn't sleep at any time.",
+          "You have to watched TV all night."
+        ],
+        "answer": "You should turn off your phone before bed."
+      },
+      {
+        "prompt": "My stomach hurts after eating too much fast food.",
+        "choices": [
+          "You shouldn't eat heavy food tonight.",
+          "You should eat more fast food now.",
+          "You don't have to drink water ever."
+        ],
+        "answer": "You shouldn't eat heavy food tonight."
+      },
+      {
+        "prompt": "Should I apologize to my friend?",
+        "choices": [
+          "Yes, you should. It may help.",
+          "Yes, you mustn't. It is polite.",
+          "No, you have apologized yesterday."
+        ],
+        "answer": "Yes, you should. It may help."
+      },
+      {
+        "prompt": "I don't understand the instructions for the activity.",
+        "choices": [
+          "You should ask the teacher to explain them again.",
+          "You shouldn't read the instructions carefully.",
+          "You have to forget the activity."
+        ],
+        "answer": "You should ask the teacher to explain them again."
+      },
+      {
+        "prompt": "I feel very stressed before the oral exam.",
+        "choices": [
+          "You should take a short break and breathe slowly.",
+          "You mustn't prepare anything.",
+          "You should to leave the classroom."
+        ],
+        "answer": "You should take a short break and breathe slowly."
+      }
+    ],
+    "order": 6
+  },
+  {
+    "id": "B3",
+    "part": "B",
+    "title": "Complete the Conversation: Rules and Necessity",
+    "type": "conversation",
+    "instructions": "Complete each short conversation with the best answer.",
+    "choices": null,
+    "context": null,
+    "items": [
+      {
+        "prompt": "Do I have to show my ID card at the entrance?",
+        "choices": [
+          "Yes. It is required by the university.",
+          "No. You must show it because it is required.",
+          "Yes. You shouldn't bring it to the entrance."
+        ],
+        "answer": "Yes. It is required by the university."
+      },
+      {
+        "prompt": "Can we eat in the computer lab?",
+        "choices": [
+          "No, you mustn't eat there.",
+          "Yes, you mustn't eat there.",
+          "No, you don't have to eat there."
+        ],
+        "answer": "No, you mustn't eat there."
+      },
+      {
+        "prompt": "Do we have to bring headphones for the listening test?",
+        "choices": [
+          "No, you don't have to. The lab has headphones.",
+          "Yes, you don't have to. The lab has headphones.",
+          "No, you mustn't hear the listening."
+        ],
+        "answer": "No, you don't have to. The lab has headphones."
+      },
+      {
+        "prompt": "Why does Sara have to wear a uniform at work?",
+        "choices": [
+          "Because it is a company rule.",
+          "Because she imagines wearing one.",
+          "Because she shouldn't work there."
+        ],
+        "answer": "Because it is a company rule."
+      },
+      {
+        "prompt": "The teacher says: 'The exam starts now.' What sentence fits the situation?",
+        "choices": [
+          "We must start now.",
+          "We don't have to start because it starts now.",
+          "We mustn't begin the exam."
+        ],
+        "answer": "We must start now."
+      }
+    ],
+    "order": 7
+  },
+  {
+    "id": "B4",
+    "part": "B",
+    "title": "Complete the Conversation: Conditions and Results",
+    "type": "conversation",
+    "instructions": "Complete each short conversation with the most logical answer.",
+    "choices": null,
+    "context": null,
+    "items": [
+      {
+        "prompt": "If you study tonight, how will you feel tomorrow?",
+        "choices": [
+          "I will feel more prepared.",
+          "I would felt more prepared.",
+          "I feel prepared yesterday."
+        ],
+        "answer": "I will feel more prepared."
+      },
+      {
+        "prompt": "What happens if water freezes?",
+        "choices": [
+          "It becomes ice.",
+          "It will became ice yesterday.",
+          "It would become ice if it studied."
+        ],
+        "answer": "It becomes ice."
+      },
+      {
+        "prompt": "What would you do if you found a lost phone?",
+        "choices": [
+          "I would give it to the teacher.",
+          "I will gave it to the teacher.",
+          "I gave it tomorrow."
+        ],
+        "answer": "I would give it to the teacher."
+      },
+      {
+        "prompt": "If we don't leave now, what will happen?",
+        "choices": [
+          "We will miss the bus.",
+          "We would missed the bus.",
+          "We miss the bus yesterday."
+        ],
+        "answer": "We will miss the bus."
+      },
+      {
+        "prompt": "If I were you, what would you do?",
+        "choices": [
+          "I would talk to the coordinator.",
+          "I will talked to the coordinator.",
+          "I talk to the coordinator last week."
+        ],
+        "answer": "I would talk to the coordinator."
+      }
+    ],
+    "order": 8
+  },
+  {
+    "id": "C1",
+    "part": "C",
+    "title": "Text Completion: A New Experience",
+    "type": "cloze",
+    "instructions": "Read the text and choose the correct option for each blank.",
+    "choices": null,
+    "context": "Laura is in an English club. She __1__ English since 2022. Last Saturday, she __2__ a tourist in the city center. She has never __3__ to someone from Canada before. The tourist __4__ her for directions, and Laura __5__ him to the museum.",
+    "items": [
+      {
+        "prompt": "Blank 1",
+        "choices": [
+          "has studied",
+          "studied yesterday",
+          "studies last year"
+        ],
+        "answer": "has studied"
+      },
+      {
+        "prompt": "Blank 2",
+        "choices": [
+          "helped",
+          "has helped",
+          "helps tomorrow"
+        ],
+        "answer": "helped"
+      },
+      {
+        "prompt": "Blank 3",
+        "choices": [
+          "spoken",
+          "spoke",
+          "speaks"
+        ],
+        "answer": "spoken"
+      },
+      {
+        "prompt": "Blank 4",
+        "choices": [
+          "asked",
+          "has asked",
+          "asking"
+        ],
+        "answer": "asked"
+      },
+      {
+        "prompt": "Blank 5",
+        "choices": [
+          "guided",
+          "has guided",
+          "guiding"
+        ],
+        "answer": "guided"
+      }
+    ],
+    "order": 9
+  },
+  {
+    "id": "C2",
+    "part": "C",
+    "title": "Text Completion: Rules at the Museum",
+    "type": "cloze",
+    "instructions": "Read the text and choose the correct option for each blank.",
+    "choices": null,
+    "context": "At the city museum, visitors __1__ buy a ticket before entering because it is a rule. They __2__ touch the old machines. They __3__ take photos without flash. Visitors __4__ bring water because there is a café inside. If they feel lost, they __5__ ask a guide for help.",
+    "items": [
+      {
+        "prompt": "Blank 1",
+        "choices": [
+          "have to",
+          "mustn't",
+          "shouldn't"
+        ],
+        "answer": "have to"
+      },
+      {
+        "prompt": "Blank 2",
+        "choices": [
+          "mustn't",
+          "don't have to",
+          "should"
+        ],
+        "answer": "mustn't"
+      },
+      {
+        "prompt": "Blank 3",
+        "choices": [
+          "can",
+          "mustn't",
+          "has to"
+        ],
+        "answer": "can"
+      },
+      {
+        "prompt": "Blank 4",
+        "choices": [
+          "don't have to",
+          "must",
+          "shouldn't"
+        ],
+        "answer": "don't have to"
+      },
+      {
+        "prompt": "Blank 5",
+        "choices": [
+          "should",
+          "mustn't",
+          "don't have to"
+        ],
+        "answer": "should"
+      }
+    ],
+    "order": 10
+  },
+  {
+    "id": "C3",
+    "part": "C",
+    "title": "Text Completion: A Rainy Morning",
+    "type": "cloze",
+    "instructions": "Read the text and choose the correct option for each blank.",
+    "choices": null,
+    "context": "Yesterday at 8 a.m., Diego __1__ to class when his phone __2__. While he __3__ for the bus, it started to rain. He __4__ a message to his teacher because he was late. Finally, he __5__ at the university ten minutes later.",
+    "items": [
+      {
+        "prompt": "Blank 1",
+        "choices": [
+          "was walking",
+          "walked tomorrow",
+          "has walked"
+        ],
+        "answer": "was walking"
+      },
+      {
+        "prompt": "Blank 2",
+        "choices": [
+          "rang",
+          "was ringing every day",
+          "has rung yesterday"
+        ],
+        "answer": "rang"
+      },
+      {
+        "prompt": "Blank 3",
+        "choices": [
+          "was waiting",
+          "waited next week",
+          "has waited last night"
+        ],
+        "answer": "was waiting"
+      },
+      {
+        "prompt": "Blank 4",
+        "choices": [
+          "sent",
+          "was sending every morning",
+          "has sent yesterday"
+        ],
+        "answer": "sent"
+      },
+      {
+        "prompt": "Blank 5",
+        "choices": [
+          "arrived",
+          "was arriving tomorrow",
+          "has arrived yesterday"
+        ],
+        "answer": "arrived"
+      }
+    ],
+    "order": 11
+  },
+  {
+    "id": "C4",
+    "part": "C",
+    "title": "Text Completion: What If We Practice?",
+    "type": "cloze",
+    "instructions": "Read the text and choose the correct option for each blank.",
+    "choices": null,
+    "context": "When students practice English every day, they __1__ faster. If our class finishes early today, we __2__ a speaking game. If I had more time, I __3__ more examples at home. If students do not read the question carefully, they __4__ mistakes. If I were the teacher, I __5__ the instructions simpler.",
+    "items": [
+      {
+        "prompt": "Blank 1",
+        "choices": [
+          "learn",
+          "will learned",
+          "would learns"
+        ],
+        "answer": "learn"
+      },
+      {
+        "prompt": "Blank 2",
+        "choices": [
+          "will play",
+          "would played",
+          "played yesterday"
+        ],
+        "answer": "will play"
+      },
+      {
+        "prompt": "Blank 3",
+        "choices": [
+          "would write",
+          "will write",
+          "wrote yesterday"
+        ],
+        "answer": "would write"
+      },
+      {
+        "prompt": "Blank 4",
+        "choices": [
+          "will make",
+          "would made",
+          "made since"
+        ],
+        "answer": "will make"
+      },
+      {
+        "prompt": "Blank 5",
+        "choices": [
+          "would make",
+          "will made",
+          "make yesterday"
+        ],
+        "answer": "would make"
+      }
+    ],
+    "order": 12
+  },
+  {
+    "id": "D1",
+    "part": "D",
+    "title": "Reading: The Community English Club",
+    "type": "reading",
+    "instructions": "Read the text and answer the questions.",
+    "choices": null,
+    "context": "The Community English Club meets every Friday afternoon in a public library. The club started two years ago with eight students, but it has grown to more than thirty members. In each meeting, students practice useful conversations for travel, work and study. They must arrive on time because the first activity is a short listening challenge. If a member arrives late, he or she can enter, but cannot answer the first activity. The teacher says students should speak even if they make small mistakes. Last month, the club organized a city-tour activity where students asked for directions in English. Many students felt nervous at first, but they finished the activity with more confidence.",
+    "items": [
+      {
+        "prompt": "What is the main purpose of the club?",
+        "choices": [
+          "To help students use English in real situations.",
+          "To teach students how to repair library computers.",
+          "To make students memorize only grammar rules."
+        ],
+        "answer": "To help students use English in real situations."
+      },
+      {
+        "prompt": "Why must students arrive on time?",
+        "choices": [
+          "Because the first activity is a listening challenge.",
+          "Because the library closes before the meeting starts.",
+          "Because late students have to teach the class."
+        ],
+        "answer": "Because the first activity is a listening challenge."
+      },
+      {
+        "prompt": "What happens if a member arrives late?",
+        "choices": [
+          "The member can enter but cannot answer the first activity.",
+          "The member has to leave the club forever.",
+          "The member will become the teacher's assistant."
+        ],
+        "answer": "The member can enter but cannot answer the first activity."
+      },
+      {
+        "prompt": "What has happened to the club since it started?",
+        "choices": [
+          "It has grown to more than thirty members.",
+          "It has moved to another country.",
+          "It has stopped meeting on Fridays."
+        ],
+        "answer": "It has grown to more than thirty members."
+      },
+      {
+        "prompt": "How did many students feel after the city-tour activity?",
+        "choices": [
+          "More confident.",
+          "Too angry to continue studying.",
+          "Less interested in speaking English."
+        ],
+        "answer": "More confident."
+      }
+    ],
+    "order": 13
+  },
+  {
+    "id": "D2",
+    "part": "D",
+    "title": "Reading: A Travel English Challenge",
+    "type": "reading",
+    "instructions": "Read the text and answer the questions.",
+    "choices": null,
+    "context": "Marta is taking an English course for travel. She has learned how to ask for prices, order food and request help at a hotel. Yesterday, the teacher gave the class a challenge: students had to plan a two-day trip using only English expressions from the course. Marta worked with Luis. While Luis was checking bus schedules, Marta was writing a short dialogue for a hotel reception. They made two mistakes with the present perfect, but the teacher helped them correct the sentences. If they practice again this week, they will present their trip plan on Friday. Marta says that if she had more time, she would record a video of the dialogue.",
+    "items": [
+      {
+        "prompt": "What has Marta learned in the course?",
+        "choices": [
+          "Useful English for travel situations.",
+          "How to drive a bus in another country.",
+          "Only the names of English-speaking countries."
+        ],
+        "answer": "Useful English for travel situations."
+      },
+      {
+        "prompt": "What did students have to do yesterday?",
+        "choices": [
+          "Plan a two-day trip using English.",
+          "Buy tickets for a real trip.",
+          "Write a long essay about hotels in Spanish."
+        ],
+        "answer": "Plan a two-day trip using English."
+      },
+      {
+        "prompt": "What was Luis doing while Marta was writing a dialogue?",
+        "choices": [
+          "He was checking bus schedules.",
+          "He was ordering food at a restaurant.",
+          "He was recording the final video."
+        ],
+        "answer": "He was checking bus schedules."
+      },
+      {
+        "prompt": "What will happen if they practice again this week?",
+        "choices": [
+          "They will present their trip plan on Friday.",
+          "They would present the plan last Friday.",
+          "They have already cancelled the course."
+        ],
+        "answer": "They will present their trip plan on Friday."
+      },
+      {
+        "prompt": "Why would Marta record a video?",
+        "choices": [
+          "Because she imagines doing it if she had more time.",
+          "Because the teacher prohibited all videos.",
+          "Because Luis recorded one before the class started."
+        ],
+        "answer": "Because she imagines doing it if she had more time."
+      }
+    ],
+    "order": 14
+  },
+  {
+    "id": "D3",
+    "part": "D",
+    "title": "Reading: The Museum Problem",
+    "type": "reading",
+    "instructions": "Read the text and answer the questions.",
+    "choices": null,
+    "context": "On Saturday morning, Camilo visited a small science museum with his English class. The guide explained the rules before the tour. Students mustn't touch the old machines, but they can take photos without flash. Camilo was taking notes when he heard a loud noise. A student had dropped a bottle near the entrance. The guide asked everyone to stay calm and said they didn't have to leave the museum. After ten minutes, the group continued the tour. At the end, the teacher asked students to write five sentences about what they had seen. Camilo wrote that he had never visited such an interesting place before.",
+    "items": [
+      {
+        "prompt": "Where did Camilo go on Saturday morning?",
+        "choices": [
+          "To a small science museum.",
+          "To a language laboratory.",
+          "To a sports stadium."
+        ],
+        "answer": "To a small science museum."
+      },
+      {
+        "prompt": "What were students not allowed to do?",
+        "choices": [
+          "Touch the old machines.",
+          "Take photos without flash.",
+          "Write sentences after the visit."
+        ],
+        "answer": "Touch the old machines."
+      },
+      {
+        "prompt": "What was Camilo doing when he heard a loud noise?",
+        "choices": [
+          "He was taking notes.",
+          "He was touching an old machine.",
+          "He was leaving the museum alone."
+        ],
+        "answer": "He was taking notes."
+      },
+      {
+        "prompt": "What did the guide say after the accident?",
+        "choices": [
+          "The students didn't have to leave the museum.",
+          "The students had to leave immediately.",
+          "The students mustn't continue any activity."
+        ],
+        "answer": "The students didn't have to leave the museum."
+      },
+      {
+        "prompt": "What does Camilo's final sentence express?",
+        "choices": [
+          "A life experience using the present perfect.",
+          "A future plan using the first conditional.",
+          "A prohibition using mustn't."
+        ],
+        "answer": "A life experience using the present perfect."
+      }
+    ],
+    "order": 15
+  },
+  {
+    "id": "D4",
+    "part": "D",
+    "title": "Reading: A Busy Student",
+    "type": "reading",
+    "instructions": "Read the text and answer the questions.",
+    "choices": null,
+    "context": "Elena studies English at night and works in a café during the day. She has worked there since 2023. Last week, she felt very tired because she was preparing for a grammar test while she was helping customers at work. Her friend Pablo gave her advice: 'You should sleep at least seven hours, and you shouldn't study only at midnight.' Elena also has to wear a uniform at the café because it is a company rule. She says that if she organizes her schedule better, she will have more energy. She also thinks that if she had a free weekend, she would visit her grandmother.",
+    "items": [
+      {
+        "prompt": "How long has Elena worked at the café?",
+        "choices": [
+          "Since 2023.",
+          "Only yesterday afternoon.",
+          "For one midnight."
+        ],
+        "answer": "Since 2023."
+      },
+      {
+        "prompt": "Why did Elena feel tired last week?",
+        "choices": [
+          "Because she was preparing for a test while working.",
+          "Because she traveled to another country.",
+          "Because she had stopped studying English."
+        ],
+        "answer": "Because she was preparing for a test while working."
+      },
+      {
+        "prompt": "What advice did Pablo give her?",
+        "choices": [
+          "She should sleep at least seven hours.",
+          "She mustn't sleep before work.",
+          "She has to study only at midnight."
+        ],
+        "answer": "She should sleep at least seven hours."
+      },
+      {
+        "prompt": "Why does Elena have to wear a uniform?",
+        "choices": [
+          "Because it is a company rule.",
+          "Because Pablo personally wants it.",
+          "Because it is an imaginary condition."
+        ],
+        "answer": "Because it is a company rule."
+      },
+      {
+        "prompt": "What would Elena do if she had a free weekend?",
+        "choices": [
+          "She would visit her grandmother.",
+          "She will prepare coffee yesterday.",
+          "She has visited customers at work."
+        ],
+        "answer": "She would visit her grandmother."
+      }
+    ],
+    "order": 16
+  },
+  {
+    "id": "E1",
+    "part": "E",
+    "title": "Grammar in Context: Present Perfect or Past Simple",
+    "type": "grammar",
+    "instructions": "Choose the option that correctly completes the sentence.",
+    "choices": null,
+    "context": null,
+    "items": [
+      {
+        "prompt": "I ______ my English homework two hours ago.",
+        "choices": [
+          "finished",
+          "have finished",
+          "have been finishing"
+        ],
+        "answer": "finished"
+      },
+      {
+        "prompt": "She ______ three English podcasts this week.",
+        "choices": [
+          "has listened to",
+          "listened to yesterday",
+          "was listening to"
+        ],
+        "answer": "has listened to"
+      },
+      {
+        "prompt": "We ______ the new teacher last Monday.",
+        "choices": [
+          "met",
+          "have met",
+          "have been meeting"
+        ],
+        "answer": "met"
+      },
+      {
+        "prompt": "They have never ______ Colombian coffee before.",
+        "choices": [
+          "tried",
+          "try",
+          "trying"
+        ],
+        "answer": "tried"
+      },
+      {
+        "prompt": "He ______ in this city since 2021.",
+        "choices": [
+          "has lived",
+          "lived",
+          "lives"
+        ],
+        "answer": "has lived"
+      }
+    ],
+    "order": 17
+  },
+  {
+    "id": "E2",
+    "part": "E",
+    "title": "Grammar in Context: Past Simple and Past Continuous",
+    "type": "grammar",
+    "instructions": "Choose the option that best completes each sentence.",
+    "choices": null,
+    "context": null,
+    "items": [
+      {
+        "prompt": "I was reading a message when the teacher ______ the room.",
+        "choices": [
+          "entered",
+          "was entering",
+          "has entered"
+        ],
+        "answer": "entered"
+      },
+      {
+        "prompt": "While Ana ______ dinner, her brother was studying English.",
+        "choices": [
+          "was cooking",
+          "cooked",
+          "has cooked"
+        ],
+        "answer": "was cooking"
+      },
+      {
+        "prompt": "The students ______ when the alarm rang.",
+        "choices": [
+          "were writing",
+          "wrote",
+          "have written"
+        ],
+        "answer": "were writing"
+      },
+      {
+        "prompt": "When I saw him, he ______ to the director.",
+        "choices": [
+          "was talking",
+          "talked",
+          "has talked"
+        ],
+        "answer": "was talking"
+      },
+      {
+        "prompt": "Yesterday, we ______ the test and left the classroom quietly.",
+        "choices": [
+          "finished",
+          "were finishing",
+          "have finished"
+        ],
+        "answer": "finished"
+      }
+    ],
+    "order": 18
+  },
+  {
+    "id": "E3",
+    "part": "E",
+    "title": "Grammar in Context: Advice, Rules and Necessity",
+    "type": "grammar",
+    "instructions": "Choose the option that best fits the situation.",
+    "choices": null,
+    "context": null,
+    "items": [
+      {
+        "prompt": "Your friend is sick and has a fever. What is the best advice?",
+        "choices": [
+          "You should go to the doctor.",
+          "You mustn't go to the doctor.",
+          "You don't have to rest at all."
+        ],
+        "answer": "You should go to the doctor."
+      },
+      {
+        "prompt": "A sign says: 'No phones during the exam.' Choose the correct sentence.",
+        "choices": [
+          "Students mustn't use phones during the exam.",
+          "Students don't have to use phones during the exam.",
+          "Students should use phones during the exam."
+        ],
+        "answer": "Students mustn't use phones during the exam."
+      },
+      {
+        "prompt": "The university requires an ID card at the gate.",
+        "choices": [
+          "Students have to show their ID cards.",
+          "Students shouldn't show their ID cards.",
+          "Students would show their ID cards if they were teachers."
+        ],
+        "answer": "Students have to show their ID cards."
+      },
+      {
+        "prompt": "The activity is optional. Choose the correct sentence.",
+        "choices": [
+          "You don't have to participate.",
+          "You must participate because it is optional.",
+          "You mustn't decide."
+        ],
+        "answer": "You don't have to participate."
+      },
+      {
+        "prompt": "The teacher sees a dangerous cable on the floor.",
+        "choices": [
+          "You must be careful here.",
+          "You don't have to look at the floor.",
+          "You shouldn't to walk carefully."
+        ],
+        "answer": "You must be careful here."
+      }
+    ],
+    "order": 19
+  },
+  {
+    "id": "E4",
+    "part": "E",
+    "title": "Grammar in Context: Conditionals",
+    "type": "grammar",
+    "instructions": "Choose the grammatically correct and logical option.",
+    "choices": null,
+    "context": null,
+    "items": [
+      {
+        "prompt": "If you heat water to 100°C, it ______.",
+        "choices": [
+          "boils",
+          "will boil tomorrow",
+          "would boil if it had time"
+        ],
+        "answer": "boils"
+      },
+      {
+        "prompt": "If I finish the report tonight, I ______ it tomorrow.",
+        "choices": [
+          "will send",
+          "would send",
+          "sent"
+        ],
+        "answer": "will send"
+      },
+      {
+        "prompt": "If she had more time, she ______ English every day.",
+        "choices": [
+          "would practice",
+          "will practice",
+          "practices"
+        ],
+        "answer": "would practice"
+      },
+      {
+        "prompt": "If I were you, I ______ the teacher for help.",
+        "choices": [
+          "would ask",
+          "will ask",
+          "ask"
+        ],
+        "answer": "would ask"
+      },
+      {
+        "prompt": "If students don't read the instructions, they ______ mistakes.",
+        "choices": [
+          "will make",
+          "would make",
+          "made"
+        ],
+        "answer": "will make"
+      }
+    ],
+    "order": 20
+  }
+];
+const UNLOCK_CODE = "1991";
+const EXAM_MINUTES = 45;
+const QUESTIONS_PER_BLOCK = 5;
+const BLOCKS_TO_SELECT = 6;
+
+let studentName = "";
+let studentGroup = "";
+let selectedBlocks = [];
+let questions = [];
+let responses = [];
+let currentIndex = 0;
+let securityIncidents = [];
+let examActive = false;
+let locked = false;
+let finished = false;
+let remainingSeconds = EXAM_MINUTES * 60;
+let timerId = null;
+let reportText = "";
+
+const $ = (id) => document.getElementById(id);
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function labelFor(i) {
+  return String.fromCharCode(65 + i);
+}
+
+function sanitize(str) {
+  return String(str ?? "").replace(/[&<>"']/g, s => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[s]));
+}
+
+function formatGrade(num) {
+  return num.toFixed(1).replace(".", ",");
+}
+
+function chooseExamBlocks() {
+  const byPart = {};
+  QUESTION_BANK.forEach(b => {
+    if (!byPart[b.part]) byPart[b.part] = [];
+    byPart[b.part].push(b);
+  });
+  let chosen = [];
+  Object.keys(byPart).sort().forEach(part => {
+    const options = byPart[part];
+    chosen.push(options[Math.floor(Math.random() * options.length)]);
+  });
+  const remaining = QUESTION_BANK.filter(b => !chosen.some(c => c.id === b.id));
+  chosen.push(remaining[Math.floor(Math.random() * remaining.length)]);
+  chosen = chosen.sort((a,b) => {
+    const pa = a.part.localeCompare(b.part);
+    if (pa !== 0) return pa;
+    return a.id.localeCompare(b.id, undefined, {numeric:true});
+  });
+  return chosen;
+}
+
+function buildQuestions() {
+  selectedBlocks = chooseExamBlocks();
+  questions = [];
+  selectedBlocks.forEach(block => {
+    let commonChoices = null;
+    if (block.type === "matching") {
+      commonChoices = shuffle(block.choices);
+    }
+    block.items.forEach((item, idx) => {
+      const displayChoices = block.type === "matching" ? commonChoices : shuffle(item.choices);
+      questions.push({
+        qid: block.id + "-" + (idx + 1),
+        part: block.part,
+        blockId: block.id,
+        blockTitle: block.title,
+        type: block.type,
+        instructions: block.instructions,
+        context: block.context,
+        prompt: item.prompt,
+        answer: item.answer,
+        choices: displayChoices
+      });
+    });
+  });
+  responses = Array(questions.length).fill(null);
+}
+
+function renderContext(q) {
+  const box = $("contextBox");
+  if (!q.context) {
+    box.classList.add("hidden");
+    box.innerHTML = "";
+    return;
+  }
+  let text = sanitize(q.context);
+  const match = q.prompt.match(/Blank\s+(\d+)/i);
+  if (match) {
+    const n = match[1];
+    text = text.replace(new RegExp("__" + n + "__", "g"), `<span class="blank">___(${n})___</span>`);
+    for (let i=1;i<=8;i++) {
+      if (String(i) !== n) text = text.replace(new RegExp("__" + i + "__", "g"), `<strong>___(${i})___</strong>`);
+    }
+  } else {
+    text = text.replace(/__(\d+)__/g, "<strong>___($1)___</strong>");
+  }
+  box.innerHTML = text;
+  box.classList.remove("hidden");
+}
+
+function renderMatchingPanel(q) {
+  const panel = $("matchingPanel");
+  if (q.type !== "matching") {
+    panel.classList.add("hidden");
+    panel.innerHTML = "";
+    return;
+  }
+  panel.innerHTML = q.choices.map((choice, i) => `<div><strong>${labelFor(i)}.</strong><span>${sanitize(choice)}</span></div>`).join("");
+  panel.classList.remove("hidden");
+}
+
+function renderQuestion() {
+  if (finished) return;
+  if (currentIndex >= questions.length) {
+    finishExam();
+    return;
+  }
+  const q = questions[currentIndex];
+  $("qCounter").textContent = currentIndex + 1;
+  $("progressBar").style.width = `${(currentIndex / questions.length) * 100}%`;
+  $("partLabel").textContent = `Parte ${q.part} · ${partName(q.part)} · Bloque ${q.blockId}`;
+  $("blockTitle").textContent = q.blockTitle;
+  $("instructions").textContent = q.instructions;
+  $("prompt").textContent = q.prompt;
+  renderContext(q);
+  renderMatchingPanel(q);
+  $("sideText").textContent = q.type === "matching"
+    ? "Use the same option list for this block. Select one answer and continue."
+    : "Seleccione la mejor respuesta. Después de responder, la opción no se puede cambiar. La plataforma indicará si fue correcta o incorrecta sin revelar la respuesta correcta.";
+  const response = responses[currentIndex];
+  const choicesBox = $("choices");
+  choicesBox.innerHTML = "";
+  q.choices.forEach((choice, i) => {
+    const btn = document.createElement("button");
+    let stateClass = "";
+    if (response?.choice === choice) {
+      stateClass = response.correct ? " selected correct" : " selected incorrect";
+    }
+    btn.className = "choice" + stateClass + (response ? " disabled" : "");
+    btn.disabled = !!response;
+    btn.innerHTML = `<span class="letter">${labelFor(i)}</span><span>${sanitize(choice)}</span>`;
+    btn.addEventListener("click", () => selectAnswer(choice));
+    choicesBox.appendChild(btn);
+  });
+  const feedbackBox = $("feedbackBox");
+  if (response) {
+    feedbackBox.className = "feedback-box " + (response.correct ? "ok" : "bad");
+    feedbackBox.textContent = response.correct
+      ? "✓ Correcta. Puede continuar."
+      : "✕ Incorrecta. Puede continuar.";
+  } else {
+    feedbackBox.className = "feedback-box hidden";
+    feedbackBox.textContent = "";
+  }
+  $("nextBtn").disabled = !responses[currentIndex];
+  $("nextBtn").textContent = currentIndex === questions.length - 1 ? "Finalizar" : "Siguiente";
+  $("securityCount").textContent = securityIncidents.length;
+}
+
+function partName(part) {
+  return {
+    A:"Matching",
+    B:"Conversations",
+    C:"Text completion",
+    D:"Reading comprehension",
+    E:"Grammar in context"
+  }[part] || "Test";
+}
+
+function selectAnswer(choice) {
+  if (!examActive || locked || responses[currentIndex]) return;
+  const q = questions[currentIndex];
+  responses[currentIndex] = {
+    qid: q.qid,
+    blockId: q.blockId,
+    part: q.part,
+    title: q.blockTitle,
+    prompt: q.prompt,
+    choice,
+    correct: choice === q.answer,
+    locked: false,
+    reason: ""
+  };
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (!responses[currentIndex]) return;
+  if (currentIndex >= questions.length - 1) {
+    finishExam();
+  } else {
+    currentIndex++;
+    renderQuestion();
+  }
+}
+
+function startTimer() {
+  clearInterval(timerId);
+  remainingSeconds = EXAM_MINUTES * 60;
+  timerId = setInterval(() => {
+    if (!examActive || locked || finished) return;
+    remainingSeconds--;
+    const m = Math.max(0, Math.floor(remainingSeconds / 60));
+    const s = Math.max(0, remainingSeconds % 60);
+    $("timer").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    if (remainingSeconds <= 0) {
+      triggerLock("Tiempo finalizado. La prueba se cerró automáticamente.");
+      finishExam();
+    }
+  }, 1000);
+}
+
+function startExam() {
+  studentName = $("studentName").value.trim();
+  studentGroup = $("studentGroup").value.trim();
+  if (!studentName) {
+    alert("Por favor, escriba el nombre del estudiante.");
+    return;
+  }
+  buildQuestions();
+  currentIndex = 0;
+  securityIncidents = [];
+  finished = false;
+  locked = false;
+  examActive = true;
+  $("studentPill").textContent = studentGroup ? `${studentName} · ${studentGroup}` : studentName;
+  $("startScreen").classList.add("hidden");
+  $("resultScreen").classList.add("hidden");
+  $("examScreen").classList.remove("hidden");
+  startTimer();
+  renderQuestion();
+}
+
+function markCurrentAsSecurity(reason) {
+  if (finished || currentIndex >= questions.length) return;
+  const q = questions[currentIndex];
+  responses[currentIndex] = {
+    qid: q.qid,
+    blockId: q.blockId,
+    part: q.part,
+    title: q.blockTitle,
+    prompt: q.prompt,
+    choice: responses[currentIndex]?.choice || "SECURITY_LOCK",
+    correct: false,
+    locked: true,
+    reason
+  };
+}
+
+function triggerLock(reason) {
+  if (!examActive || finished || locked) return;
+  locked = true;
+  markCurrentAsSecurity(reason);
+  securityIncidents.push({
+    question: currentIndex + 1,
+    reason,
+    time: new Date().toLocaleString()
+  });
+  if (currentIndex < questions.length - 1) {
+    currentIndex++;
+  } else {
+    currentIndex = questions.length;
+  }
+  $("securityCount").textContent = securityIncidents.length;
+  $("lockReason").textContent = "Se detectó una acción no permitida. La pregunta actual fue marcada como incorrecta. Motivo: " + reason;
+  $("unlockCode").value = "";
+  $("lockOverlay").classList.add("show");
+  setTimeout(() => $("unlockCode").focus(), 80);
+}
+
+function unlockExam() {
+  const code = $("unlockCode").value.trim();
+  if (code !== UNLOCK_CODE) {
+    $("unlockCode").value = "";
+    alert("Código incorrecto.");
+    return;
+  }
+  locked = false;
+  $("lockOverlay").classList.remove("show");
+  if (currentIndex >= questions.length) {
+    finishExam();
+  } else {
+    renderQuestion();
+  }
+}
+
+function finishExam() {
+  if (finished) return;
+  finished = true;
+  examActive = false;
+  locked = false;
+  clearInterval(timerId);
+  for (let i=0; i<questions.length; i++) {
+    if (!responses[i]) {
+      const q = questions[i];
+      responses[i] = {
+        qid:q.qid, blockId:q.blockId, part:q.part, title:q.blockTitle, prompt:q.prompt,
+        choice:"BLANK", correct:false, locked:false, reason:"Sin respuesta"
+      };
+    }
+  }
+  const correct = responses.filter(r => r.correct).length;
+  const percent = Math.round((correct / questions.length) * 100);
+  const grade = (correct / questions.length) * 5;
+  $("gradeOut").textContent = formatGrade(grade);
+  $("correctOut").textContent = `${correct}/${questions.length}`;
+  $("percentOut").textContent = `${percent}%`;
+  $("locksOut").textContent = securityIncidents.length;
+  $("progressBar").style.width = "100%";
+  reportText = makeReport(correct, percent, grade);
+  $("reportBox").textContent = reportText;
+  $("examScreen").classList.add("hidden");
+  $("resultScreen").classList.remove("hidden");
+  $("lockOverlay").classList.remove("show");
+}
+
+function makeReport(correct, percent, grade) {
+  const now = new Date().toLocaleString();
+  const blocksLine = selectedBlocks.map(b => `${b.id}: ${b.title}`).join(" | ");
+  const wrong = responses
+    .map((r,i) => ({...r, number:i+1}))
+    .filter(r => !r.correct)
+    .map(r => `P${r.number} (${r.blockId}) - ${r.locked ? "Bloqueada por seguridad" : r.choice === "BLANK" ? "Sin respuesta" : "Incorrecta"}`)
+    .join("\n") || "No hubo respuestas incorrectas.";
+  const locks = securityIncidents.map(s => `Pregunta ${s.question} · ${s.reason} · ${s.time}`).join("\n") || "Sin bloqueos de seguridad.";
+  return `REPORTE DE PRUEBA DE INGLÉS\n` +
+    `Estudiante: ${studentName}\n` +
+    `Grupo: ${studentGroup || "No registrado"}\n` +
+    `Fecha: ${now}\n` +
+    `Preguntas evaluadas: ${questions.length}\n` +
+    `Correctas: ${correct}/${questions.length}\n` +
+    `Porcentaje: ${percent}%\n` +
+    `Nota final: ${formatGrade(grade)} / 5,0\n` +
+    `Bloqueos de seguridad: ${securityIncidents.length}\n\n` +
+    `Bloques evaluados:\n${blocksLine}\n\n` +
+    `Preguntas con error o bloqueo:\n${wrong}\n\n` +
+    `Detalle de seguridad:\n${locks}`;
+}
+
+function copyReport() {
+  navigator.clipboard.writeText(reportText).then(() => alert("Reporte copiado."));
+}
+
+function restartExam() {
+  $("resultScreen").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
+}
+
+function restrictedKey(e) {
+  const key = e.key?.toLowerCase();
+  const restricted =
+    key === "f12" ||
+    key === "printscreen" ||
+    (e.ctrlKey && ["c","x","v","p","s","u","a"].includes(key)) ||
+    (e.ctrlKey && e.shiftKey && ["i","j","c","k"].includes(key)) ||
+    (e.metaKey && ["c","x","v","p","s","u","a"].includes(key));
+  if (restricted) {
+    e.preventDefault();
+    if (examActive && !finished) triggerLock("Atajo restringido o intento de captura/impresión.");
+    return false;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("startBtn").addEventListener("click", startExam);
+  $("nextBtn").addEventListener("click", nextQuestion);
+  $("unlockBtn").addEventListener("click", unlockExam);
+  $("unlockCode").addEventListener("keydown", (e) => { if (e.key === "Enter") unlockExam(); });
+  $("copyReportBtn").addEventListener("click", copyReport);
+  $("restartBtn").addEventListener("click", restartExam);
+});
+
+document.addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+  if (examActive && !finished) triggerLock("Clic derecho deshabilitado.");
+});
+document.addEventListener("copy", (e) => { if (examActive && !finished) { e.preventDefault(); triggerLock("Intento de copiar contenido."); } });
+document.addEventListener("cut", (e) => { if (examActive && !finished) { e.preventDefault(); triggerLock("Intento de cortar contenido."); } });
+document.addEventListener("paste", (e) => { if (examActive && !finished) { e.preventDefault(); triggerLock("Intento de pegar contenido."); } });
+document.addEventListener("keydown", restrictedKey);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && examActive && !finished) triggerLock("Cambio de pestaña o ventana.");
+});
+window.addEventListener("blur", () => {
+  setTimeout(() => {
+    if (examActive && !finished && !locked && !document.hasFocus()) triggerLock("Pérdida de foco de la ventana.");
+  }, 120);
+});
+window.addEventListener("pagehide", () => {
+  if (examActive && !finished) triggerLock("Salida o recarga de la página.");
+});
+document.addEventListener("focusout", () => {
+  setTimeout(() => {
+    if (examActive && !finished && !locked && document.activeElement === document.body && !document.hasFocus()) {
+      triggerLock("Pérdida de foco detectada.");
+    }
+  }, 120);
+});
+setInterval(() => {
+  if (examActive && !finished && !locked && !document.hasFocus()) {
+    triggerLock("Verificación periódica de foco fallida.");
+  }
+}, 450);
+window.addEventListener("beforeunload", (e) => {
+  if (examActive && !finished) {
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+</script>
+</body>
+</html>
